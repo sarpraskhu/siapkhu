@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Admin – SIAPKHU</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #090e17 0%, #0d1f36 45%, #072a44 100%);
+  position: relative;
+  overflow: hidden;
+  padding: 20px 15px;
+}
+
+/* Grid background yang lebih halus */
+body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(14,165,233,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14,165,233,0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Orbs (Cahaya Latar Depan) */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: 0.22;
+  pointer-events: none;
+}
+.orb-1 { width: 500px; height: 500px; background: #0ea5e9; top: -150px; right: -100px; }
+.orb-2 { width: 400px; height: 400px; background: #10b981; bottom: -120px; left: -100px; }
+
+/* Wrapper Container - DIPADATKAN */
+.container-wrap {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px; /* PERBAIKAN: Jarak antar kartu dipersempit (asalnya 20px) */
+  margin: auto 0; /* PERBAIKAN: Membantu posisinya pas di layar pendek */
+}
+
+/* ── KARTU HIGHLIGHT (PENGADUAN PUBLIK) - DIPADATKAN ── */
+.public-card {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.15) 0%, rgba(14, 165, 233, 0.15) 100%);
+  border: 1.5px solid rgba(16, 185, 129, 0.4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 12px 16px; /* PERBAIKAN: Padding dipersempit (asalnya 20px) */
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.12);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+.public-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.7);
+  box-shadow: 0 15px 30px rgba(16, 185, 129, 0.2);
+}
+.public-badge {
+  display: inline-block;
+  background: rgba(16, 185, 129, 0.2);
+  color: #34d399;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px; /* PERBAIKAN: Margin bawah dikurangi */
+}
+.public-title {
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+.public-sub {
+  color: #ffffff; /*Sebelumnya: 94a3b8*/
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+/* ── KARTU FORM LOGIN - DIPADATKAN ── */
+.card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 20px;
+  padding: 24px 28px 24px; /* PERBAIKAN: Padding atas & bawah dipangkas drastis (asalnya 36px/32px) */
+  box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+}
+
+/* Logo Area - DIPADATKAN */
+.logo-area {
+  text-align: center;
+  margin-bottom: 18px; /* PERBAIKAN: Asalnya 28px */
+}
+
+/* ── BAGIAN MODIFIKASI LOGO YAYASAN - DIPADATKAN ── */
+.logo-container {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;  /* PERBAIKAN: Ukuran kotak logo diperkecil dari 76px */
+  height: 58px;
+  margin-bottom: 8px; /* PERBAIKAN: Margin bawah dipersempit */
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 6px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.logo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.logo-icon {
+  position: relative;
+  z-index: 1;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.app-name {
+  font-size: 22px; /* PERBAIKAN: Sedikit disesuaikan agar proporsional */
+  font-weight: 800;
+  color: #f8fafc;
+  letter-spacing: -0.5px;
+}
+.app-name span { color: #0ea5e9; }
+
+.app-sub {
+  font-size: 12px;
+  color: #adbed9; /*Sebelumnya: 64748b*/
+  margin-top: 2px;
+  line-height: 1.3;
+}
+
+/* Divider yang lebih clean - DIPADATKAN */
+.divider-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-align: center;
+  margin-bottom: 14px; /* PERBAIKAN: Asalnya 20px */
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.divider-label::before,
+.divider-label::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.25); /* Ditingkatkan dari 0.08 agar garisnya terang dan jelas */
+}
+
+/* Form Styling */
+.form-group { margin-bottom: 16px; }
+.form-group label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  color: #ffffff; /* Sebelumnya: 64748b */
+  margin-bottom: 6px;
+}
+.input-wrap { position: relative; }
+.input-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  color: #64748b;
+  pointer-events: none;
+}
+.form-group input {
+  width: 100%;
+  padding: 12px 14px 12px 40px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  color: #f1f5f9;
+  font-size: 13.5px;
+  font-family: inherit;
+  outline: none;
+  transition: all 0.2s;
+}
+.form-group input::placeholder { color: #475569; }
+.form-group input:focus {
+  border-color: #0ea5e9;
+  background: rgba(14, 165, 233, 0.05);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.15);
+}
+
+/* Button Login */
+.btn-primary {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+  box-shadow: 0 4px 15px rgba(14, 165, 233, 0.3);
+  margin-top: 6px;
+}
+.btn-primary:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+}
+.btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+/* Alert */
+.alert {
+  display: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-size: 12.5px;
+  margin-bottom: 16px;
+  background: rgba(239, 68, 68, 0.15);
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #fca5a5;
+}
+.alert.show { display: flex; align-items: center; gap: 8px; }
+
+.footer-note {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 11px;
+  color: #475569;
+}
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="container-wrap">
+
+  <!-- 1. KARTU HIGHLIGHT AKSES PUBLIK (Di letakkan di atas agar langsung terlihat oleh Guru) -->
+  <a href="publik.html" class="public-card">
+    <div class="public-badge">📢 BUAT PENGADUAN (TANPA LOGIN)</div>
+    <div class="public-sub">Klik di sini untuk melihat status pengaduan.</div>
+  </a>
+
+  <!-- 2. KARTU LOGIN KHUSUS ADMIN -->
+  <div class="card">
+    <div class="logo-area">
+    <div class="logo-container"><div class="logo-icon">📢</div></div>
+    <div class="app-name">SIAP<span>KHU</span></div>
+    <div class="app-sub">
+      Sistem Informasi Aspirasi Pengaduan<br>
+      Yayasan Khoiru Ummah Sawojajar
+    </div>
+	</div>
+  	
+    <div class="divider-label">Area Khusus Admin</div>
+
+    <div id="alertBox" class="alert">⚠️ <span id="alertMsg"></span></div>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label>USERNAME</label>
+        <div class="input-wrap">
+          <span class="input-icon">👤</span>
+          <input type="text" id="username" placeholder="Masukkan username admin…"
+                 required autocomplete="username">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>PASSWORD</label>
+        <div class="input-wrap">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="password" placeholder="Masukkan password…"
+                 required autocomplete="current-password">
+        </div>
+      </div>
+      <button type="submit" id="loginBtn" class="btn-primary">
+        🔒 Masuk ke Dashboard
+      </button>
+    </form>
+	<div class="footer-note">
+	<span style="opacity: 0.8; font-size: 10.5px;color:#ffffff">Developed by Gusti Bayu Mandastana</span>
+	</div>
+  </div>
+
+</div>
+
+<script>
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby11feGwc8ryzjyV_1N9Qr9CNOEMzPu8Qkz4eeIqIdJnCHg7TxYdMoNBKwj3qXwSU8I/exec';
+
+  function showAlert(msg) {
+    document.getElementById('alertMsg').textContent = msg;
+    document.getElementById('alertBox').classList.add('show');
+  }
+
+  async function handleLogin(e) {
+    e.preventDefault();
+    const btn  = document.getElementById('loginBtn');
+    const user = document.getElementById('username').value.trim();
+    const pass = document.getElementById('password').value.trim();
+    document.getElementById('alertBox').classList.remove('show');
+
+    btn.textContent = '⏳ Memverifikasi…';
+    btn.disabled = true;
+
+    try {
+      const res  = await fetch(SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ action: 'CEK_LOGIN', username: user, password: pass })
+      });
+      const data = await res.json();
+
+      if (data.status === 'SUKSES') {
+        sessionStorage.setItem('siap_token',    data.token);
+        sessionStorage.setItem('siap_username', data.username);
+        sessionStorage.setItem('siap_nama',     data.nama);
+        sessionStorage.setItem('siap_role',     data.role);
+        window.location.href = 'dashboard.html';
+      } else {
+        showAlert(data.pesan || 'Login gagal. Periksa kembali kredensial Anda.');
+        btn.textContent = '🔒 Masuk ke Dashboard';
+        btn.disabled = false;
+      }
+    } catch {
+      showAlert('Tidak bisa terhubung ke server. Periksa koneksi internet.');
+      btn.textContent = '🔒 Masuk ke Dashboard';
+      btn.disabled = false;
+    }
+  }
+</script>
+</body>
+</html>
