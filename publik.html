@@ -950,6 +950,7 @@ function renderTable() {
       <td>${badgeStatus(d.Status)}</td>
     </tr>`).join('');
 
+  renderMobileCards();
   // Pagination
   const totalPages = Math.ceil(filteredData.length / PAGE_SIZE);
   if (totalPages <= 1) { pagBar.style.display = 'none'; return; }
@@ -964,7 +965,6 @@ function renderTable() {
   html += `<button class="pag-btn" onclick="goPage(${currentPage+1})" ${currentPage===totalPages?'disabled':''}>›</button>`;
   html += '</div>';
   pagBar.innerHTML = html;
-  renderMobileCards();
 }
 
 function goPage(p) {
