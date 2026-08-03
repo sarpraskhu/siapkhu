@@ -1074,7 +1074,10 @@ function updateUrgentTable() {
       <td>${escHtml(d.Nama_Pelapor)}<br><small style="color:var(--muted)">${escHtml(d.Unit_Pelapor)}</small></td>
       <td>${escHtml(d.Objek_Terlapor)}</td>
       <td>${badgeUrgensi(d.Urgensi)}</td>
-      <td><button class="btn-action" onclick="bukaModal('${escAttr(d.ID)}')">✏️ Kelola</button></td>
+	  <td style="display: flex; gap: 4px;">
+		<button class="btn-action" onclick="bukaModal('${escAttr(d.ID)}')">✏️ Kelola</button>
+		<button class="btn-action" style="color:var(--red); border-color:var(--red);" onclick="hapusLaporan('${escAttr(d.ID)}')">🗑️ Hapus</button>
+	  </td>
     </tr>`).join('');
 }
 
@@ -1141,7 +1144,10 @@ function renderAdminTable() {
       <td>${badgeUrgensi(d.Urgensi)}</td>
       <td>${badgeStatus(d.Status)}</td>
       <td>${escHtml(d.Eksekutor) || '<span style="color:var(--muted)">–</span>'}</td>
-      <td><button class="btn-action" onclick="bukaModal('${escAttr(d.ID)}')">✏️ Kelola</button></td>
+	  <td style="display: flex; gap: 4px;">
+		<button class="btn-action" onclick="bukaModal('${escAttr(d.ID)}')">✏️ Kelola</button>
+		<button class="btn-action" style="color:var(--red); border-color:var(--red);" onclick="hapusLaporan('${escAttr(d.ID)}')">🗑️ Hapus</button>
+	  </td>
     </tr>`).join('');
 
   const totalPages = Math.ceil(filtAduan.length / PAGE_SIZE);
@@ -1261,6 +1267,22 @@ async function hapusUnit(nama) {
       populateUnitFilter();
     } else { showToast('❌ ' + (r.pesan || 'Gagal menghapus unit.')); }
   } catch { showToast('❌ Tidak bisa terhubung ke server.'); }
+}
+
+async function hapusLaporan(id) {
+  if (!confirm(`Hapus laporan dengan ID "${id}"? Tindakan ini tidak bisa dibatalkan.`)) return;
+  
+  try {
+    const r = await api({ action: 'DELETE_PENGADUAN', id: id });
+    if (r.status === 'SUKSES') {
+      showToast('🗑️ Laporan berhasil dihapus.');
+      await loadAduan();
+    } else {
+      showToast('❌ ' + (r.pesan || 'Gagal menghapus laporan.'));
+    }
+  } catch {
+    showToast('❌ Tidak bisa terhubung ke server.');
+  }
 }
 
 // ── NAVIGATION ──
